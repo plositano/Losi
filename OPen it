@@ -1,0 +1,82 @@
+#include <iostream>
+#include <thread>
+#include <chrono>
+#include <string>
+
+using namespace std;
+using namespace std::chrono;
+
+void clearScreen() {
+	cout << "\033[2J\033\1;1H";
+}
+
+void typeText(string text, int delay){
+	for (char c : text) {
+		cout << c << flush;
+		this_thread::sleep_for(milliseconds(delay));
+	}
+	cout << endl;
+}
+
+void heartSmall() {
+	cout << "   **   **\n";
+	cout << " ****** ******\n";
+	cout << "***************\n";
+	cout << " *************\n";
+	cout << "  **********\n";
+	cout << "    ******\n";
+	cout << "     ***\n";
+	cout << "      *\n";
+}
+
+void heartBig() {
+	cout << "      ***             ***\n";
+	cout << "   **********      **********\n";
+	cout << " ******************************\n";
+	cout << "********************************\n";
+	cout << " ******************************\n";
+	cout << "  ***************************\n";
+	cout << "   *************************\n";
+	cout << "     *********************\n";
+	cout << "       ****************\n";
+	cout << "         ************\n";
+	cout << "           *******\n";
+	cout << "             ***\n";
+	cout << "              *\n";
+}
+int main() {
+	
+	clearScreen();
+	typeText("I know I hurt you hon...", 60);
+	this_thread::sleep_for(milliseconds(700));
+	
+	typeText("I didn't mean to :(...", 60);
+	this_thread::sleep_for(milliseconds(700));
+	
+	typeText("Please forgive me honey...\n", 60);
+	this_thread::sleep_for(milliseconds(1000));
+	
+	for (int i = 0; 1 < 10; i++) {
+		clearScreen();
+		
+		if (i % 2 == 0)
+		    heartBig();
+		else
+		    heartSmall();
+		    
+		    cout << "\n";
+		    cout << "        I'M REALLY SORRY HON :(\n";
+		    cout << "        PLEASE COMEBACK TO ME AGAIN\n";
+		    cout << "        DON'T GO AWAY PLSSS\n";
+		    
+		    this_thread::sleep_for(milliseconds(500));
+	}
+	
+    clearScreen();
+
+    typeText("Pls talk to me again...", 60);
+    typeText("Pls ayusin natin to...", 60);
+    typeText("I'M TRULY SORRY HONEYY :(", 80);
+
+    return 0;
+}
